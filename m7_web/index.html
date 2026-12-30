@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeGround-AI · GNSS Error-Bound Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111827;
+            --border: #1f2937;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --accent: #38bdf8;
+            --good: #34d399;
+            --mono: "JetBrains Mono", monospace;
+            --sans: "Manrope", system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            line-height: 1.5;
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 32px 20px 64px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 18px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .tag {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .kpis {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+
+        .val {
+            font-family: var(--mono);
+            font-size: 1.45rem;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .two {
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 1rem;
+            margin: 0 0 14px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-family: var(--mono);
+        }
+
+        th {
+            color: var(--muted);
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.75rem;
+            color: var(--muted);
+            gap: 4px;
+        }
+
+        input,
+        select {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 9px;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+        }
+
+        button {
+            background: var(--accent);
+            color: #0b1120;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 16px;
+            font-family: var(--sans);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            font-family: var(--mono);
+            font-size: 0.88rem;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .result strong {
+            color: var(--good);
+            font-size: 1.15rem;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div>
+                <h1>SafeGround-AI</h1>
+                <div class="sub">Conformal Quantile GNSS Error-Bound Model · Station IISC (Bengaluru)</div>
+            </div>
+            <div class="tag">LightGBM + CQR · 95% Bound</div>
+        </header>
+
+        <div class="grid kpis">
+            <div class="card">
+                <div class="label">Clean Epochs</div>
+                <div class="val" id="k-clean">—</div>
+                <div class="sub">24 h @ 30 s sampling</div>
+            </div>
+            <div class="card">
+                <div class="label">Obstructed Epochs</div>
+                <div class="val" id="k-aug">—</div>
+                <div class="sub">8 canyon profiles (SVF 0.64–0.96)</div>
+            </div>
+            <div class="card">
+                <div class="label">95% Bound (full / SNR)</div>
+                <div class="val">1.51 m</div>
+                <div class="sub">vs 1.70 m HDOP baseline (-11%)</div>
+            </div>
+            <div class="card">
+                <div class="label">Empirical Coverage</div>
+                <div class="val" style="color: var(--good)">97.0%</div>
+                <div class="sub">Target nominal: 95.0%</div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+            <h2>Live 95% Error-Bound Predictor</h2>
+            <div class="form-grid">
+                <label>Feature Set
+                    <select id="featureset">
+                        <option value="geom">geom (OSM / no SNR)</option>
+                        <option value="full">full (with SNR)</option>
+                    </select>
+                </label>
+                <label>n_sats <input id="n_sats" type="number" step="1" value="9" /></label>
+                <label>hdop <input id="hdop" type="number" step="0.01" value="0.91" /></label>
+                <label>vdop <input id="vdop" type="number" step="0.01" value="1.40" /></label>
+                <label>pdop <input id="pdop" type="number" step="0.01" value="1.67" /></label>
+                <label>svf (0–1) <input id="svf" type="number" step="0.01" value="0.85" /></label>
+                <label>el_mean (°) <input id="el_mean" type="number" step="0.1" value="42" /></label>
+                <label>el_min (°) <input id="el_min" type="number" step="0.1" value="15" /></label>
+                <label>n_low_el <input id="n_low_el" type="number" step="1" value="2" /></label>
+                <label>az_spread <input id="az_spread" type="number" step="0.01" value="0.35" /></label>
+                <label>snr_mean <input id="snr_mean" type="number" step="0.1" value="40.5" /></label>
+                <label>snr_min <input id="snr_min" type="number" step="0.1" value="34.0" /></label>
+                <label>snr_std <input id="snr_std" type="number" step="0.1" value="3.2" /></label>
+            </div>
+            <button onclick="runPredict()">Predict 95% Bound</button>
+            <div class="result" id="pred-out">
+                <span>Click <b>Predict 95% Bound</b> to query the saved LightGBM + conformal model.</span>
+            </div>
+        </div>
+
+        <div class="grid two">
+            <div class="card">
+                <h2>Calibration & Sharpness · geom (no SNR)</h2>
+                <img src="/figures/calibration_geom.png" alt="Calibration geom" />
+            </div>
+            <div class="card">
+                <h2>Calibration & Sharpness · full (with SNR)</h2>
+                <img src="/figures/calibration_full.png" alt="Calibration full" />
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Model Comparison at 95% Nominal Level</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Coverage</th>
+                        <th>Mean Bound</th>
+                        <th>Median MAE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HDOP baseline</td>
+                        <td>0.992</td>
+                        <td>1.70 m</td>
+                        <td>0.666 m</td>
+                    </tr>
+                    <tr>
+                        <td>LightGBM + CQR (geom)</td>
+                        <td>0.979</td>
+                        <td>1.61 m</td>
+                        <td>0.741 m</td>
+                    </tr>
+                    <tr>
+                        <td>LightGBM + CQR (full)</td>
+                        <td>0.970</td>
+                        <td>1.51 m</td>
+                        <td>0.744 m</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadSummary() {
+            const r = await fetch("/api/summary");
+            const d = await r.json();
+            document.getElementById("k-clean").textContent = d.clean_epochs.toLocaleString();
+            document.getElementById("k-aug").textContent = d.aug_epochs.toLocaleString();
+        }
+        async function runPredict() {
+            const ids = ["featureset", "n_sats", "hdop", "vdop", "pdop", "svf", "el_mean", "el_min", "n_low_el", "az_spread", "snr_mean", "snr_min", "snr_std"];
+            const payload = {};
+            for (const id of ids) {
+                const el = document.getElementById(id);
+                payload[id] = id === "featureset" ? el.value : parseFloat(el.value);
+            }
+            const r = await fetch("/api/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            const d = await r.json();
+            const box = document.getElementById("pred-out");
+            if (d.error) { box.textContent = d.error; return; }
+            box.innerHTML = `
+        <span>Calibrated 95% Bound: <strong>${d.calibrated_bound_m} m</strong></span>
+        <span>Raw Q95: ${d.raw_q95_m} m</span>
+        <span>Conformal q̂: ${d.conformal_qhat_m >= 0 ? "+" : ""}${d.conformal_qhat_m} m</span>
+        <span>Featureset: ${d.featureset}</span>
+      `;
+        }
+        loadSummary();
+    </script>
+</body>
+
+</html>
