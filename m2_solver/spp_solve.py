@@ -1,8 +1,11 @@
 """Module 2: single-point positioning (GPS, L1 code) from broadcast ephemeris."""
+import warnings
 import georinex as gr
 import numpy as np
 import pandas as pd
 from pyproj import Transformer
+
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 C = 299792458.0
 MU = 3.986005e14
@@ -87,7 +90,7 @@ def sat_state(e, t):
     r = A * (1 - ecc * np.cos(E)) + g["Crs"] * s2 + g["Crc"] * c2
     inc = g["Io"] + g["IDOT"] * tk + g["Cis"] * s2 + g["Cic"] * c2
     xp, yp = r * np.cos(u), r * np.sin(u)
-    om = g["Omega0"] + (g["OmegaDot"] - OMGE) * tk - OMGE * g["toe"]
+    om = g["Omega0"] + (g["OmegaDot"] - OMGE) * tk - OMGE * g["Toe"]
     x = xp * np.cos(om) - yp * np.cos(inc) * np.sin(om)
     y = xp * np.sin(om) + yp * np.cos(inc) * np.cos(om)
     z = yp * np.sin(inc)
