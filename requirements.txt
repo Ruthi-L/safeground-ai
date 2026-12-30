@@ -20,4 +20,6 @@ shapely
 rasterio
 jupyter
 ipykernel
+fastapi
+uvicorn
 tqdm
