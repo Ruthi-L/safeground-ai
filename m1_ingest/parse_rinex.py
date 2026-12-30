@@ -1,9 +1,12 @@
 """Module 1: read a RINEX observation file into a tidy per-satellite table."""
+import warnings
 import argparse
 from pathlib import Path
 
 import georinex as gr
 import pandas as pd
+
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 # Observation codes differ between RINEX 2 and 3, so take the first one present.
 CANDIDATES = {

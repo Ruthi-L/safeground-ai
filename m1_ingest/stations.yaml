@@ -1,5 +1,4 @@
-# Replace the placeholder values with the official coordinates.
 IISC:
-  lat: 13.0213      # degrees, placeholder
-  lon: 77.5704      # degrees, placeholder
-  h: 0.0            # ellipsoidal height in metres, placeholder
+  lat: 13.02116585
+  lon: 77.57037594
+  h: 843.714
