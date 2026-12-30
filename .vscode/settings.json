@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": ".venv/bin/python",
+  "python.analysis.extraPaths": ["."],
+  "editor.formatOnSave": true,
+  "files.exclude": { "**/__pycache__": true, "**/node_modules": true },
+  "jupyter.askForKernelRestart": false
+}

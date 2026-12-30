@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+node_modules/
+data/raw/
+*.parquet
+*.o
+*.nav
+.ipynb_checkpoints/
+.env
