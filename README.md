@@ -136,7 +136,7 @@ Figures: `reports/figures/calibration_geom.png` (calibration and sharpness).
 
 ## Team
 
-| Name | Role |
+
 Ruthi Lakshya L
 Yazhini M
 Anupriya T
