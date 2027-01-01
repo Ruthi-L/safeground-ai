@@ -1,6 +1,7 @@
 # SafeGround-AI
 
 **An evacuation app for schools that knows when it can't trust your phone's location.**
+ PROTOTYPE - https://safeground-ai.onrender.com/
 
 Built for **CORS Hackathon 2026** (IITTNiF), theme *"CORS for Everyday Solutions"*, problem statement *Disaster Preparedness for Schools*.
 
