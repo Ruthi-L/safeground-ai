@@ -56,6 +56,7 @@ safeground-ai/
 ├── m4_model/         baseline, quantile model, conformal, evaluation
 ├── m5_school_geo/    OSM extraction, graph, DEM
 ├── m6_trust_map/     trust map, QR anchors
+├── m7/_web/          FastAPI prototype 
 ├── app/              React + Vite + MapLibre PWA
 ├── notebooks/        exploration and evaluation
 ├── reports/figures/  plots used in the report
