@@ -34,11 +34,13 @@ Built for **CORS Hackathon 2026** (IITTNiF), theme *"CORS for Everyday Solutions
 ## Data
 
 | Source | Use |
-|---|---|
-| Survey of India CORS RINEX (R2 Maharashtra1, R3) | Training and testing data |
+| :--- | :--- |
+| **[IISC00IND](https://network.igs.org/IISC00IND)** (IGS Station, Bangalore) | Current public RINEX data used for training and testing |
+| Survey of India CORS RINEX (R2 Maharashtra1, R3) | Planned multi-station CORS training and cross-station testing |
 | Broadcast ephemeris (RINEX NAV) | Satellite positions |
 | OpenStreetMap | School buildings and paths |
 | Public DEM (SRTM or Copernicus) | Flood-level layer |
 
-- CORS data comes from the Survey of India CORS portal under our hackathon subscription. Raw data is **not** committed to this repository (see `.gitignore`). To reproduce, obtain RINEX from the same portal, or use any public IGS station.
-- Station coordinates used as ground truth are listed in
+- **Current data:** For reproducible prototyping, the current pipeline uses public RINEX observation data from the **[IISC00IND IGS station](https://network.igs.org/IISC00IND)** (Indian Institute of Science, Bangalore; DOMES `22306M002`). Raw data is *not* committed to this repository (see `.gitignore`).
+- **Hackathon CORS data:** Survey of India CORS portal data will be added for cross-station evaluation under the hackathon subscription.
+- **Ground truth:** Station coordinates used as ground truth are listed in `m1_ingest/stations.yaml` 
